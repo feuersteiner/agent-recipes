@@ -1,0 +1,11 @@
+{
+	"name": "agent-snippets",
+	"version": "0.0.1",
+	"private": true,
+	"description": "Turn instructions into reusable CLI workflows.",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"check": "tsc --noEmit"
+	}
+}

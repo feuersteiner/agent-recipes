@@ -13,7 +13,27 @@ A snippet can scaffold a UI component, set up an API route, organize a folder,
 or turn a rough brief into content. It combines the repeatability of a text
 snippet with an agent's ability to interpret a task.
 
-**Status:** specification stage; no CLI is implemented or published yet.
+**Status:** minimal workspace skeleton with a static docs placeholder;
+no API or CLI is implemented or published yet.
+
+## Repository setup
+
+Use Bun 1.3.4 from the repository root:
+
+```sh
+bun install
+bun run check           # core TypeScript and docs diagnostics
+bun run build           # static docs in docs/build/
+bun run dev             # local docs server
+bun run format:check
+git diff --check
+```
+
+[`core/`](core/README.md) holds the private package skeleton,
+[`docs/`](docs/README.md) the Svelte 5/SvelteKit and Bref-ui placeholder, and
+[`library/`](library/README.md) the community catalog placeholder.
+See [AGENTS.md](AGENTS.md) before contributing.
+The npm runtime/distribution contract remains pending; no binary is exposed yet.
 
 ## Example: add a UI component
 
@@ -292,15 +312,16 @@ Every snippet merged into `main` is available to install. Planned
 the signed-in user's own row in the snippet's `score.csv`. Votes do not gate
 availability.
 
-The planned repository layout is `core/` for the npm package, `docs/` for its
+The repository layout is `core/` for the planned npm package, `docs/` for its
 documentation, and `library/` for shared workflows. Agent-tests remains an
 independent project for repository checks.
 
 ## Verify this README
 
-No installation or build is required. Run `git diff --check`, parse the YAML
-examples, and inspect the generated component and route code. The CLI commands
-above become runtime verification commands once the CLI exists.
+For README-only changes, run `git diff --check`, parse the YAML examples, and
+inspect the generated component and route code. Scaffold checks are listed in
+[Repository setup](#repository-setup). The planned CLI commands above become
+runtime verification commands once the CLI exists.
 
 ## License
 
